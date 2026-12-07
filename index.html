@@ -34,7 +34,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic
 .top b{font-size:21px;font-weight:900;letter-spacing:-0.03em}
 
 /* 큰 글자 부분: 로고의 지붕 모양 + 아래 세 줄 */
-.hero{position:relative;background:var(--red);color:#fff;padding:28px 26px 40px;margin-top:58px}
+.hero{position:relative;background:var(--red);color:#fff;padding:28px 26px 44px;margin-top:58px}
 .hero::before{content:"";position:absolute;left:0;right:0;top:-46px;height:47px;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 47' preserveAspectRatio='none'><path d='M0 47 C 23 40 39 22 50 0 C 61 22 77 40 100 47 Z' fill='%23B0181D'/></svg>") no-repeat;background-size:100% 100%}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;
@@ -47,9 +47,6 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic
 .stack .l3{font-size:clamp(38px,12vw,61px)}
 .stack .l4{font-size:clamp(52px,16.4vw,84px);color:var(--cream)}
 .sub{margin-top:22px;font-size:16px;font-weight:500;opacity:.92}
-.lines{margin:30px -26px -40px;display:grid;gap:5px;padding-bottom:14px;background:var(--red)}
-.lines i{display:block;height:4px;background:#fff;opacity:.9}
-.lines i:nth-child(1){margin:0 34%}.lines i:nth-child(2){margin:0 22%}.lines i:nth-child(3){margin:0 10%}
 
 /* 날짜 */
 section{padding:34px 22px}
@@ -62,6 +59,14 @@ h2 small{display:block;font-size:13px;font-weight:700;color:var(--red);letter-sp
 .date .t{font-size:15px;font-weight:600;margin-top:8px}
 .place{margin-top:12px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:15px}
 .place b{color:var(--red)}
+.place .dur{color:var(--mute)}
+.gift{border:2px solid var(--red);border-radius:16px;padding:18px;background:#FFF5F3}
+.gift .gl{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:4px 11px;margin-bottom:10px}
+.gift .gt{font-size:16px;font-weight:600}
+.gift .gt b{color:var(--red);font-weight:900}
+.bio{list-style:none;display:grid;gap:8px;font-size:15px}
+.bio li{padding-left:14px;position:relative}
+.bio li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
 
 /* 안내 내용 */
 .prog{list-style:none;display:grid;gap:10px}
@@ -150,17 +155,18 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
       <span class="l3">이제 우리 동네</span>
       <span class="l4">신대방에서.</span>
     </h1>
-    <p class="sub">대치동 고등국어 강사가 직접 안내합니다.</p>
-    <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="sub">강성미 원장이 직접 안내합니다.</p>
   </div>
 
   <section>
     <h2><small>WHEN · WHERE</small>설명회 일정</h2>
     <div class="dates">
-      <div class="date"><div class="d">12.19</div><div class="w">SAT 토요일</div><div class="t" data-k="timeSat"></div></div>
-      <div class="date"><div class="d">12.20</div><div class="w">SUN 일요일</div><div class="t" data-k="timeSun"></div></div>
+      <div class="date"><div class="d">12.19</div><div class="w">SAT 토요일</div><div class="t">오후 2시 · 4시</div></div>
+      <div class="date"><div class="d">12.20</div><div class="w">SUN 일요일</div><div class="t">오후 2시 · 4시</div></div>
+      <div class="date"><div class="d">12.21</div><div class="w">MON 월요일</div><div class="t">저녁 7시 30분</div></div>
+      <div class="date"><div class="d">12.22</div><div class="w">TUE 화요일</div><div class="t">저녁 7시 30분</div></div>
     </div>
-    <div class="place"><b>신대방삼거리역 5번 출구,</b> 맘모스커피 4층</div>
+    <div class="place"><b>신대방삼거리역 5번 출구,</b> 맘모스커피 4층<br><span class="dur">각 회 약 1시간</span></div>
   </section>
 
   <section style="padding-top:6px">
@@ -170,6 +176,24 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
       <li><span class="n">2</span><div><b>연간 커리큘럼 안내</b><span>고1, 고2 한 해 국어 로드맵</span></div></li>
       <li><span class="n">3</span><div><b>학교별 특징 안내</b><span>성남고 · 수도여고 · 숭의여고 · 영등포고 · 동작고 · 경문고 · 흑석고</span></div></li>
     </ol>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="gift">
+      <div class="gl">동작관 오픈 기념 특전</div>
+      <div class="gt">QR(이 페이지)로 미리 신청하고 참석하신 가정에<br><b>고전필사집 2권</b>(약 3만 원 상당)을 드립니다.</div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <h2><small>DIRECTOR</small>강성미 원장</h2>
+    <ul class="bio">
+      <li>고려대(서울) 일반대학원 국어국문학과 석사 졸업</li>
+      <li>정교사 2급 자격증 보유</li>
+      <li>고등국어 강의 경력 12년</li>
+      <li>전 김영준국어전문학원 대치본원 고등부 전임</li>
+      <li>현 차오름국어 동작관 원장</li>
+    </ul>
   </section>
 
   <section class="formsec" id="apply">
@@ -195,10 +219,14 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
         <input type="tel" name="phone" inputmode="numeric" maxlength="13" autocomplete="tel" required placeholder="010-0000-0000">
       </label>
       <fieldset>
-        <legend>참석일 <span class="req">*</span></legend>
+        <legend>참석 회차 <span class="req">*</span></legend>
         <div class="choice">
-          <input type="radio" id="d1" name="date" value="12/19(토)"><label for="d1">12/19 토<small data-k="timeSat"></small></label>
-          <input type="radio" id="d2" name="date" value="12/20(일)"><label for="d2">12/20 일<small data-k="timeSun"></small></label>
+          <input type="radio" id="d1" name="date" value="12/19(토) 오후 2시"><label for="d1">12/19 토<small>오후 2시</small></label>
+          <input type="radio" id="d2" name="date" value="12/19(토) 오후 4시"><label for="d2">12/19 토<small>오후 4시</small></label>
+          <input type="radio" id="d3" name="date" value="12/20(일) 오후 2시"><label for="d3">12/20 일<small>오후 2시</small></label>
+          <input type="radio" id="d4" name="date" value="12/20(일) 오후 4시"><label for="d4">12/20 일<small>오후 4시</small></label>
+          <input type="radio" id="d5" name="date" value="12/21(월) 저녁 7시 30분"><label for="d5">12/21 월<small>저녁 7시 30분</small></label>
+          <input type="radio" id="d6" name="date" value="12/22(화) 저녁 7시 30분"><label for="d6">12/22 화<small>저녁 7시 30분</small></label>
         </div>
       </fieldset>
 
@@ -208,7 +236,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
         <details><summary>내용</summary>
           <table>
             <tr><th>수집 목적</th><td>설명회 신청 접수, 일정 안내 및 변경 연락</td></tr>
-            <tr><th>수집 항목</th><td>학생 이름, 학교, 학년, 학부모 전화번호, 참석일</td></tr>
+            <tr><th>수집 항목</th><td>학생 이름, 학교, 학년, 학부모 전화번호, 참석 회차</td></tr>
             <tr><th>보유 기간</th><td>설명회 종료 후 3개월(2027년 3월 20일)까지 보관 후 파기</td></tr>
             <tr><th>동의 거부</th><td>동의를 거부할 수 있습니다. 다만 거부하시면 설명회 신청이 어렵습니다.</td></tr>
           </table>
@@ -237,7 +265,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
     <div class="done" id="done">
       <div class="mark">✓</div>
       <h3>신청이 완료되었습니다</h3>
-      <p>설명회 전에 안내 연락을 드리겠습니다.</p>
+      <p>설명회 전에 안내 연락을 드리겠습니다.<br>오시면 고전필사집 2권을 드립니다.</p>
       <div class="card">
         <div><b>일시</b><span id="doneDate"></span></div>
         <div><b>장소</b>신대방삼거리역 5번 출구, 맘모스커피 4층</div>
@@ -257,9 +285,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
 /* ===== 여기만 고치면 됩니다 ===== */
 var SETTINGS = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbwH95XSfPY5R56J_P35KOzX1m4rv21DtxYVtJAXyVLFGDnuhNzTEiInrOcBjy__DCRcRQ/exec",          // 구글 Apps Script 웹 앱 주소 (비어 있으면 시험 모드: 저장하지 않음)
-  timeSat: "",            // 예: "오후 2시"
-  timeSun: "",            // 예: "오후 2시"
-  phone: ""               // 예: "02-000-0000"
+  phone: "010-4228-9872"
 };
 /* ================================ */
 
@@ -271,7 +297,7 @@ var SETTINGS = {
       if (v) { el.textContent = v; } else { el.innerHTML = BL.replace("__", label); }
     });
   }
-  fill("timeSat", "시간"); fill("timeSun", "시간"); fill("phone", "전화번호");
+  fill("phone", "전화번호");
   var phoneLinks = SETTINGS.phone;
 
   var f = document.getElementById("f"), err = document.getElementById("err"), btn = document.getElementById("btn");
@@ -303,7 +329,7 @@ var SETTINGS = {
     if (!data.school) return say("학교를 적어 주세요.", f.school);
     if (!data.grade) return say("학년을 골라 주세요.");
     if (!/^01[016789]-\d{3,4}-\d{4}$/.test(data.phone)) return say("전화번호를 010-0000-0000 꼴로 적어 주세요.", tel);
-    if (!data.date) return say("참석일을 골라 주세요.");
+    if (!data.date) return say("참석 회차를 골라 주세요.");
     if (!data.agreePrivacy) return say("개인정보 수집·이용에 동의하셔야 신청할 수 있습니다.", f.agreePrivacy);
 
     btn.disabled = true; btn.textContent = "보내는 중…";
@@ -314,7 +340,7 @@ var SETTINGS = {
     send.then(function (j) {
       if (j && j.ok) {
         f.style.display = "none";
-        document.getElementById("doneDate").textContent = data.date + " " + (data.date.indexOf("19") > 0 ? SETTINGS.timeSat : SETTINGS.timeSun);
+        document.getElementById("doneDate").textContent = data.date;
         document.getElementById("done").style.display = "block";
         document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
       } else if (j && j.closed) {
