@@ -101,6 +101,11 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-size:17px;font-wei
   border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;-webkit-appearance:none}
 input[type=text]:focus,input[type=tel]:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(176,24,29,.12)}
 .hint{font-size:13px;font-weight:500;color:var(--mute)}
+.sch{display:grid;gap:18px}
+.sch[hidden]{display:none}
+label.f small.opt{font-weight:500;color:var(--mute);font-size:13px}
+.agree.all{border-color:var(--red);background:#FFF5F3}
+.agree.all .row b{font-size:16px;font-weight:900}
 fieldset{border:0;display:grid;gap:7px}
 legend{font-size:15px;font-weight:700;margin-bottom:7px}
 legend .req{color:var(--red)}
@@ -234,10 +239,6 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
       <label class="f"><span class="lab">학생 이름 <span class="req">*</span></span>
         <input type="text" name="student" maxlength="20" autocomplete="off" required placeholder="예: 홍길동">
       </label>
-      <label class="f"><span class="lab">학교 <span class="req">*</span></span>
-        <input type="text" name="school" maxlength="30" autocomplete="off" required placeholder="예: 강남중 / 성남고 희망">
-        <span class="hint">재학 중인 중학교 또는 진학 예정(희망) 고등학교</span>
-      </label>
       <fieldset>
         <legend>학년 <span class="req">*</span></legend>
         <div class="choice">
@@ -245,6 +246,20 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
           <input type="radio" id="g2" name="grade" value="예비고2"><label for="g2">예비고2<small>현 고1</small></label>
         </div>
       </fieldset>
+      <!-- 12-07 선생님: 학년을 고르면 학교 칸이 뜸 (예비고1: 중학교+희망 고교 / 예비고2: 다니는 고교) -->
+      <div class="sch" id="sch1" hidden>
+        <label class="f"><span class="lab">현재 중학교 <span class="req">*</span></span>
+          <input type="text" name="mid" maxlength="12" autocomplete="off" placeholder="예: 강남중">
+        </label>
+        <label class="f"><span class="lab">희망 고등학교 <small class="opt">(선택)</small></span>
+          <input type="text" name="hope" maxlength="12" autocomplete="off" placeholder="예: 성남고 (정하지 않았으면 비워 두세요)">
+        </label>
+      </div>
+      <div class="sch" id="sch2" hidden>
+        <label class="f"><span class="lab">현재 다니는 고등학교 <span class="req">*</span></span>
+          <input type="text" name="high" maxlength="12" autocomplete="off" placeholder="예: 성남고">
+        </label>
+      </div>
       <label class="f"><span class="lab">학부모 전화번호 <span class="req">*</span></span>
         <input type="tel" name="phone" inputmode="numeric" maxlength="13" autocomplete="tel" required placeholder="010-0000-0000">
       </label>
@@ -260,13 +275,17 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
         </div>
       </fieldset>
 
+      <div class="agree all">
+        <label class="row"><input type="checkbox" id="agreeAll">
+          <b>모두 동의합니다.</b></label>
+      </div>
       <div class="agree">
         <label class="row"><input type="checkbox" name="agreePrivacy">
           <b><em>[필수]</em> 개인정보 수집·이용에 동의합니다.</b></label>
         <details><summary>내용</summary>
           <table>
             <tr><th>수집 목적</th><td>설명회 신청 접수, 일정 안내 및 변경 연락</td></tr>
-            <tr><th>수집 항목</th><td>학생 이름, 학교, 학년, 학부모 전화번호, 참석 회차</td></tr>
+            <tr><th>수집 항목</th><td>학생 이름, 학년, 학교(현재 학교·희망 고등학교), 학부모 전화번호, 참석 회차</td></tr>
             <tr><th>보유 기간</th><td>설명회 종료 후 3개월(2027년 3월 20일)까지 보관 후 파기</td></tr>
             <tr><th>동의 거부</th><td>동의를 거부할 수 있습니다. 다만 거부하시면 설명회 신청이 어렵습니다.</td></tr>
           </table>
@@ -345,19 +364,41 @@ var SETTINGS = {
     }).catch(function () {});
   }
 
+  // 학년에 따라 학교 칸 보이기
+  function showSchool() {
+    var g = val("grade");
+    document.getElementById("sch1").hidden = g !== "예비고1";
+    document.getElementById("sch2").hidden = g !== "예비고2";
+  }
+  Array.prototype.forEach.call(f.querySelectorAll('[name="grade"]'), function (r) { r.addEventListener("change", showSchool); });
+  // 모두 동의
+  var all = document.getElementById("agreeAll");
+  all.addEventListener("change", function () { f.agreePrivacy.checked = f.agreeMarketing.checked = all.checked; });
+  [f.agreePrivacy, f.agreeMarketing].forEach(function (c) {
+    c.addEventListener("change", function () { all.checked = f.agreePrivacy.checked && f.agreeMarketing.checked; });
+  });
+  function schoolText(g) {
+    if (g === "예비고1") {
+      var m = f.mid.value.trim(), h = f.hope.value.trim();
+      return m ? (h ? m + " (희망 " + h + ")" : m) : "";
+    }
+    return g === "예비고2" ? f.high.value.trim() : "";
+  }
+
   function val(name) { var el = f.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ""; }
 
   f.addEventListener("submit", function (e) {
     e.preventDefault(); err.textContent = "";
     var data = {
-      student: f.student.value.trim(), school: f.school.value.trim(), grade: val("grade"),
+      student: f.student.value.trim(), grade: val("grade"),
       phone: tel.value.trim(), date: val("date"),
       agreePrivacy: f.agreePrivacy.checked, agreeMarketing: f.agreeMarketing.checked,
       website: f.website.value
     };
+    data.school = schoolText(data.grade);
     if (!data.student) return say("학생 이름을 적어 주세요.", f.student);
-    if (!data.school) return say("학교를 적어 주세요.", f.school);
     if (!data.grade) return say("학년을 골라 주세요.");
+    if (!data.school) return data.grade === "예비고1" ? say("현재 중학교를 적어 주세요.", f.mid) : say("현재 다니는 고등학교를 적어 주세요.", f.high);
     if (!/^01[016789]-\d{3,4}-\d{4}$/.test(data.phone)) return say("전화번호를 010-0000-0000 꼴로 적어 주세요.", tel);
     if (!data.date) return say("참석 회차를 골라 주세요.");
     if (!data.agreePrivacy) return say("개인정보 수집·이용에 동의하셔야 신청할 수 있습니다.", f.agreePrivacy);
