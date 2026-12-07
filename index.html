@@ -79,6 +79,17 @@ h2 small{display:block;font-size:13px;font-weight:700;color:var(--red);letter-sp
   font-weight:900;display:grid;place-items:center;font-size:15px}
 .prog b{display:block;font-size:17px;font-weight:800}
 .prog span{font-size:14px;color:var(--mute)}
+/* 1~2월 시간표 */
+.tt{border-top:2px solid var(--ink)}
+.tt .row{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.tt .d{font-size:18px;font-weight:900;color:var(--red);line-height:1.5}
+.tt .cl{display:flex;flex-direction:column;gap:3px;font-size:15px;font-weight:700}
+.tt .cl i{font-style:normal;font-weight:500;color:var(--mute);display:inline-block;width:56px}
+.tt .off{font-size:14px;color:var(--mute);font-weight:500;padding-top:3px}
+.tt-note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.clinic{margin-top:12px;background:var(--red);color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.clinic b{font-size:16px;font-weight:900}
+.clinic span{font-size:15px;font-weight:600;color:var(--cream)}
 
 /* 신청서 */
 .formsec{background:var(--paper)}
@@ -179,6 +190,19 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
       <li><span class="n">2</span><div><b>연간 커리큘럼 안내</b><span>고1, 고2 한 해 국어 로드맵</span></div></li>
       <li><span class="n">3</span><div><b>학교별 특징 안내</b><span>우리 동네 고등학교의 교과서와 시험 스타일</span></div></li>
     </ol>
+  </section>
+
+  <section style="padding-top:6px">
+    <h2><small>TIMETABLE</small>1~2월 시간표</h2>
+    <div class="tt">
+      <div class="row"><span class="d">수</span><div class="cl"><span><i>19–22시</i>예비고1 D반</span></div></div>
+      <div class="row"><span class="d">목</span><div class="cl"><span><i>19–22시</i>예비고1 E반</span></div></div>
+      <div class="row"><span class="d">금</span><div class="cl"><span><i>18–21시</i>예비고2 C반</span></div></div>
+      <div class="row"><span class="d">토</span><div class="cl"><span><i>10–13시</i>예비고1 A반</span><span><i>14–17시</i>예비고3반</span><span><i>18–21시</i>예비고2 A반</span></div></div>
+      <div class="row"><span class="d">일</span><div class="cl"><span><i>10–13시</i>예비고1 B반</span><span><i>14–17시</i>예비고2 B반</span><span><i>18–21시</i>예비고1 C반</span></div></div>
+    </div>
+    <p class="tt-note">주 1회 3시간</p>
+    <div class="clinic"><b>원장 직접 클리닉</b><span>주중 오후 4~6시</span></div>
   </section>
 
   <section style="padding-top:6px">
