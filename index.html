@@ -178,18 +178,18 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
   </div>
 
   <section>
-    <h2><small>WHEN · WHERE</small>설명회 일정</h2>
+    <h2>설명회 일정</h2>
     <div class="dates">
-      <div class="date"><div class="d">12.19</div><div class="w">SAT 토요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
-      <div class="date"><div class="d">12.20</div><div class="w">SUN 일요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
-      <div class="date"><div class="d">12.21</div><div class="w">MON 월요일</div><div class="t">저녁 7시 30분</div></div>
-      <div class="date"><div class="d">12.22</div><div class="w">TUE 화요일</div><div class="t">저녁 7시 30분</div></div>
+      <div class="date"><div class="d">12.19</div><div class="w">토요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
+      <div class="date"><div class="d">12.20</div><div class="w">일요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
+      <div class="date"><div class="d">12.21</div><div class="w">월요일</div><div class="t">저녁 7시 30분</div></div>
+      <div class="date"><div class="d">12.22</div><div class="w">화요일</div><div class="t">저녁 7시 30분</div></div>
     </div>
     <div class="place"><b>신대방삼거리역 5번 출구,</b> 맘모스커피 4층<br><span class="dur">각 회 약 1시간</span></div>
   </section>
 
   <section style="padding-top:6px">
-    <h2><small>PROGRAM</small>설명회에서 안내해 드리는 세 가지</h2>
+    <h2>설명회에서 안내해 드리는 세 가지</h2>
     <ol class="prog">
       <li><span class="n">1</span><div><b>1~2월 수업 안내</b><span>겨울방학 반 구성과 시간표</span></div></li>
       <li><span class="n">2</span><div><b>연간 커리큘럼 안내</b><span>고1, 고2 한 해 국어 로드맵</span></div></li>
@@ -198,7 +198,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
   </section>
 
   <section style="padding-top:6px">
-    <h2><small>TIMETABLE</small>1~2월 시간표</h2>
+    <h2>1~2월 시간표</h2>
     <div class="tt">
       <div class="row"><span class="d">수</span><div class="cl"><span><i>19–22시</i>예비고1 D반</span></div></div>
       <div class="row"><span class="d">목</span><div class="cl"><span><i>19–22시</i>예비고1 E반</span></div></div>
@@ -218,7 +218,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
   </section>
 
   <section style="padding-top:6px">
-    <h2><small>DIRECTOR</small>강성미</h2>
+    <h2><small>원장</small>강성미</h2>
     <div class="dir">
     <ul class="bio">
       <li>고려대(서울) 일반대학원 국어국문학과 석사 졸업</li>
@@ -232,7 +232,7 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
   </section>
 
   <section class="formsec" id="apply">
-    <h2><small>APPLY</small>설명회 신청</h2>
+    <h2>설명회 신청</h2>
     <div class="closed" id="closed">설명회 신청이 마감되었습니다.<br>문의: <span data-k="phone"></span></div>
 
     <form id="f" novalidate>
@@ -251,8 +251,8 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
         <label class="f"><span class="lab">현재 중학교 <span class="req">*</span></span>
           <input type="text" name="mid" maxlength="12" autocomplete="off" placeholder="예: 강남중">
         </label>
-        <label class="f"><span class="lab">희망 고등학교 <small class="opt">(선택)</small></span>
-          <input type="text" name="hope" maxlength="12" autocomplete="off" placeholder="예: 성남고 (정하지 않았으면 비워 두세요)">
+        <label class="f"><span class="lab">희망 고등학교 <span class="req">*</span></span>
+          <input type="text" name="hope" maxlength="12" autocomplete="off" placeholder="예: 성남고">
         </label>
       </div>
       <div class="sch" id="sch2" hidden>
@@ -380,7 +380,7 @@ var SETTINGS = {
   function schoolText(g) {
     if (g === "예비고1") {
       var m = f.mid.value.trim(), h = f.hope.value.trim();
-      return m ? (h ? m + " (희망 " + h + ")" : m) : "";
+      return m && h ? m + " (희망 " + h + ")" : "";
     }
     return g === "예비고2" ? f.high.value.trim() : "";
   }
@@ -398,7 +398,10 @@ var SETTINGS = {
     data.school = schoolText(data.grade);
     if (!data.student) return say("학생 이름을 적어 주세요.", f.student);
     if (!data.grade) return say("학년을 골라 주세요.");
-    if (!data.school) return data.grade === "예비고1" ? say("현재 중학교를 적어 주세요.", f.mid) : say("현재 다니는 고등학교를 적어 주세요.", f.high);
+    if (!data.school) {
+      if (data.grade === "예비고2") return say("현재 다니는 고등학교를 적어 주세요.", f.high);
+      return !f.mid.value.trim() ? say("현재 중학교를 적어 주세요.", f.mid) : say("희망 고등학교를 적어 주세요.", f.hope);
+    }
     if (!/^01[016789]-\d{3,4}-\d{4}$/.test(data.phone)) return say("전화번호를 010-0000-0000 꼴로 적어 주세요.", tel);
     if (!data.date) return say("참석 회차를 골라 주세요.");
     if (!data.agreePrivacy) return say("개인정보 수집·이용에 동의하셔야 신청할 수 있습니다.", f.agreePrivacy);
