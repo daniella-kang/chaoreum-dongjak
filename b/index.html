@@ -56,7 +56,10 @@ h2 small{display:block;font-size:13px;font-weight:700;color:var(--red);letter-sp
 .date{border:2px solid var(--red);border-radius:16px;padding:16px 16px 14px}
 .date .d{font-size:40px;font-weight:900;color:var(--red);letter-spacing:-0.05em;line-height:1}
 .date .w{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--red);margin-top:6px}
-.date .t{font-size:15px;font-weight:600;margin-top:8px}
+.date .t{font-size:14px;font-weight:600;margin-top:8px;line-height:1.5;letter-spacing:-0.03em;white-space:nowrap}
+.date .t b{color:var(--red);font-weight:800}
+.choice [hidden],.choice[hidden]{display:none!important}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
 .place{margin-top:12px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:15px}
 .place b{color:var(--red)}
 .place .dur{color:var(--mute)}
@@ -179,10 +182,10 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
   <section>
     <h2>설명회 일정</h2>
     <div class="dates">
-      <div class="date"><div class="d">12.19</div><div class="w">토요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
-      <div class="date"><div class="d">12.20</div><div class="w">일요일</div><div class="t">오후 2시 · 저녁 7시</div></div>
-      <div class="date"><div class="d">12.21</div><div class="w">월요일</div><div class="t">저녁 7시 30분</div></div>
-      <div class="date"><div class="d">12.22</div><div class="w">화요일</div><div class="t">저녁 7시 30분</div></div>
+      <div class="date"><div class="d">12.19</div><div class="w">토요일</div><div class="t">오후 2시 <b>예비고1</b><br>저녁 7시 <b>예비고2</b></div></div>
+      <div class="date"><div class="d">12.20</div><div class="w">일요일</div><div class="t">오후 2시 <b>예비고2</b><br>저녁 7시 <b>예비고1</b></div></div>
+      <div class="date"><div class="d">12.21</div><div class="w">월요일</div><div class="t">저녁 7시 30분 <b>예비고1</b></div></div>
+      <div class="date"><div class="d">12.22</div><div class="w">화요일</div><div class="t">저녁 7시 30분 <b>예비고2</b></div></div>
     </div>
     <div class="place"><b>신대방삼거리역 5번 출구,</b> 맘모스커피 4층<br><span class="dur">약 1시간 진행할 예정입니다.</span></div>
   </section>
@@ -250,13 +253,14 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
       </label>
       <fieldset>
         <legend>참석 회차 <span class="req">*</span></legend>
-        <div class="choice">
-          <input type="radio" id="d1" name="date" value="12/19(토) 오후 2시"><label for="d1">12/19 토<small>오후 2시</small></label>
-          <input type="radio" id="d2" name="date" value="12/19(토) 저녁 7시"><label for="d2">12/19 토<small>저녁 7시</small></label>
-          <input type="radio" id="d3" name="date" value="12/20(일) 오후 2시"><label for="d3">12/20 일<small>오후 2시</small></label>
-          <input type="radio" id="d4" name="date" value="12/20(일) 저녁 7시"><label for="d4">12/20 일<small>저녁 7시</small></label>
-          <input type="radio" id="d5" name="date" value="12/21(월) 저녁 7시 30분"><label for="d5">12/21 월<small>저녁 7시 30분</small></label>
-          <input type="radio" id="d6" name="date" value="12/22(화) 저녁 7시 30분"><label for="d6">12/22 화<small>저녁 7시 30분</small></label>
+        <p class="hint" id="dateHint">학년을 먼저 고르시면 그 학년 회차가 나옵니다.</p>
+        <div class="choice" id="dateChoice" hidden>
+          <input type="radio" id="d1" data-g="예비고1" name="date" value="12/19(토) 오후 2시"><label for="d1">12/19 토<small>오후 2시</small></label>
+          <input type="radio" id="d2" data-g="예비고2" name="date" value="12/19(토) 저녁 7시"><label for="d2">12/19 토<small>저녁 7시</small></label>
+          <input type="radio" id="d3" data-g="예비고2" name="date" value="12/20(일) 오후 2시"><label for="d3">12/20 일<small>오후 2시</small></label>
+          <input type="radio" id="d4" data-g="예비고1" name="date" value="12/20(일) 저녁 7시"><label for="d4">12/20 일<small>저녁 7시</small></label>
+          <input type="radio" id="d5" data-g="예비고1" name="date" value="12/21(월) 저녁 7시 30분"><label for="d5">12/21 월<small>저녁 7시 30분</small></label>
+          <input type="radio" id="d6" data-g="예비고2" name="date" value="12/22(화) 저녁 7시 30분"><label for="d6">12/22 화<small>저녁 7시 30분</small></label>
         </div>
       </fieldset>
 
@@ -354,6 +358,14 @@ var SETTINGS = {
     var g = val("grade");
     document.getElementById("sch1").hidden = g !== "예비고1";
     document.getElementById("sch2").hidden = g !== "예비고2";
+    // 회차도 학년별로: 고른 학년 회차만 보임(12-07 밤)
+    document.getElementById("dateChoice").hidden = !g;
+    document.getElementById("dateHint").hidden = !!g;
+    Array.prototype.forEach.call(f.querySelectorAll('[name="date"]'), function (r) {
+      var off = r.getAttribute("data-g") !== g;
+      r.hidden = off; f.querySelector('label[for="' + r.id + '"]').hidden = off;
+      if (off) r.checked = false;
+    });
   }
   Array.prototype.forEach.call(f.querySelectorAll('[name="grade"]'), function (r) { r.addEventListener("change", showSchool); });
   // 모두 동의
