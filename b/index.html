@@ -278,7 +278,7 @@ footer .links .btn-blog{background:#fff;color:var(--red)}
         <details><summary>내용</summary>
           <table>
             <tr><th>수집 목적</th><td>설명회 신청 접수, 일정 안내 및 변경 연락</td></tr>
-            <tr><th>수집 항목</th><td>학생 이름, 학년, 학교(현재 학교·희망 고등학교), 학부모 전화번호, 참석 회차</td></tr>
+            <tr><th>수집 항목</th><td>학생 이름, 학년, 학교(현재 학교·희망 고등학교), 학부모 전화번호, 참석 회차, 신청 경로</td></tr>
             <tr><th>보유 기간</th><td>설명회 종료 후 3개월(2027년 3월 20일)까지 보관 후 파기</td></tr>
             <tr><th>동의 거부</th><td>동의를 거부할 수 있습니다. 다만 거부하시면 설명회 신청이 어렵습니다.</td></tr>
           </table>
@@ -398,7 +398,8 @@ var SETTINGS = {
       student: f.student.value.trim(), grade: val("grade"),
       phone: tel.value.trim(), date: val("date"),
       agreePrivacy: f.agreePrivacy.checked, agreeMarketing: f.agreeMarketing.checked,
-      website: f.website.value
+      website: f.website.value,
+      src: /\/b(\/|$)/.test(location.pathname) ? "블로그" : "전단지 QR"   // 신청 경로(시트 맨 끝 칸)
     };
     data.school = schoolText(data.grade);
     if (!data.student) return say("학생 이름을 적어 주세요.", f.student);
